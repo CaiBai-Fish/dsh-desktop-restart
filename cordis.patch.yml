@@ -1,0 +1,6 @@
+# dsh-desktop-restart bundle patch: one Host row over the current profile.
+# The row resolves from the profile's own node_modules, where
+# `dsh plugin --profile desktop add <path>` installs this package.
+- insert:
+    - id: desktop-restart
+      name: dsh-desktop-restart
