@@ -1,5 +1,7 @@
 # dsh-desktop-restart
 
+[English](README.md) · [简体中文](README.zh.md)
+
 Restart and sign-in autostart controls for the official DSH desktop client.
 
 ## Background

@@ -1,5 +1,7 @@
 # dsh-desktop-restart
 
+[English](README.md) · [简体中文](README.zh.md)
+
 为官方 DSH 桌面客户端提供重启与开机自启的插件。
 
 ## 背景
