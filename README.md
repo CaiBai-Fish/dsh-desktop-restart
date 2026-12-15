@@ -2,15 +2,14 @@
 
 English · [简体中文](README.zh.md)
 
-Restart, sign-in autostart and silent start controls for the official DSH desktop client.
+Restart and sign-in autostart controls for the official DSH desktop client.
 
 ## Background
 
 Release builds of the official desktop client expose no restart command: after
 quitting, the client must be opened again by hand, which is inconvenient after
-changing a plugin or the profile configuration. Sign-in autostart and silent
-start also have to be maintained manually. This plugin adds these capabilities
-inside the client.
+changing a plugin or the profile configuration. Sign-in autostart also has to be
+maintained manually. This plugin adds these capabilities inside the client.
 
 ## Features
 
@@ -19,9 +18,6 @@ inside the client.
   background jobs are running, the confirmation says they will be interrupted.
 - **Start on sign-in**: a switch in Settings → General that adds or removes the
   current user's logon entry.
-- **Silent start**: a switch in Settings → General. When start on sign-in is
-  enabled, the client launches at Windows sign-in and stays in the system tray
-  without showing the main window.
 - **Slash command**: run `/restart-desktop` from the command palette.
 
 ## Install
@@ -81,38 +77,28 @@ The "Restart" button at the sidebar foot:
 
 The slash command `/restart-desktop` restarts 2.5 seconds after it runs.
 
-### Start on sign-in and silent start
+### Start on sign-in
 
 Settings → General:
 
-- **Start on sign-in**: enabling writes the value `DeepSeek Harness` under
+- Enabling writes the value `DeepSeek Harness` under
   `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` pointing at the
   installed client; disabling removes that value.
-- **Silent start**: when enabled, the logon entry runs
-  `%USERPROFILE%\.dsh\scripts\dsh-desktop-restart-silent.ps1`. The script
-  launches the client, waits for its main window to appear, then hides it to
-  the system tray; clicking the tray icon opens the window again.
-- Silent start takes effect only while start on sign-in is enabled; it can be
-  switched on beforehand.
 - When an existing value points at another path (the client was moved), the row
   says so, and toggling once rewrites it to the current path.
 - It affects only the current user, leaves other startup entries alone and needs
   no administrator rights.
-
-The silent-start preference is stored in
-`%USERPROFILE%\.dsh\desktop-restart.json`.
 
 ## Implementation
 
 - `lib/index.js` (Host): registers the routes and command.
   - `GET/POST /api-desktop-restart`: support and active-work query, and
     scheduling a restart.
-  - `GET/POST /api-desktop-autostart`: query and toggle start on sign-in and
-    silent start; the request body may carry the boolean fields `enabled` and
-    `silent`.
+  - `GET/POST /api-desktop-autostart`: query and toggle start on sign-in; the
+    request body carries the boolean field `enabled`.
   - `/restart-desktop`: the command-palette restart command.
 - `lib/client.js` (browser): registers `sidebar.footer.action` for the restart
-  button and `settings.general.item` for the two settings rows.
+  button and `settings.general.item` for the sign-in row.
 
 A child process spawned by the Host cannot perform the restart: the desktop
 shell keeps its backend in a job object, so terminating the Host also terminates
@@ -123,14 +109,6 @@ batch runs under the system environment, never inherits
 `ELECTRON_RUN_AS_NODE`, and starts the client through `explorer.exe`, which is
 equivalent to a double click.
 
-Silent start is performed by a PowerShell script: it launches the client through
-`explorer.exe` (equivalent to a double click, without inheriting a console), then
-uses `IsWindowVisible` and `ShowWindow` from `user32.dll` to hide the client's
-main window after it appears, while the app keeps running in the system tray.
-The script is written under `%USERPROFILE%\.dsh\scripts\` when silent start is
-enabled; its startup and error lines are appended to
-`%USERPROFILE%\.dsh\logs\desktop-restart.log`.
-
 The launcher writes `%USERPROFILE%\.dsh\logs\desktop-restart.log`.
 
 ## Limits
@@ -140,9 +118,6 @@ The launcher writes `%USERPROFILE%\.dsh\logs\desktop-restart.log`.
   interrupts running work.
 - Sign-in autostart applies to the current user only; the value name is fixed as
   `DeepSeek Harness`, so multiple installations overwrite each other.
-- Silent start hides the main window right after it appears, so the window may
-  flash briefly at launch; the welcome window shown without configured
-  credentials is outside the hiding scope.
 - A launch with non-default arguments (for example a custom
   `--user-data-dir`) is not reproduced.
 
@@ -153,8 +128,7 @@ The launcher writes `%USERPROFILE%\.dsh\logs\desktop-restart.log`.
 3. To remove the logon entry, disable "Start on sign-in" in Settings, or delete
    `DeepSeek Harness` under
    `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`.
-4. Delete `%USERPROFILE%\.dsh\scripts\dsh-desktop-restart-silent.ps1` and
-   `%USERPROFILE%\.dsh\desktop-restart.json`, then restart the client.
+4. Restart the client.
 
 ## Development
 
@@ -167,8 +141,8 @@ Layout:
 ```
 dsh-desktop-restart/
   cordis.patch.yml      # bundle patch: inserts the Host row into the profile
-  lib/index.js          # Host: routes, command, restart, autostart and silent start
-  lib/client.js         # browser: restart button and settings rows
+  lib/index.js          # Host: routes, command, restart and autostart
+  lib/client.js         # browser: restart button and settings row
   test/                 # unit tests
 ```
 

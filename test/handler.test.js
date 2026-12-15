@@ -168,5 +168,4 @@ test('the autostart switch reports the current entry', async () => {
   assert.equal(res.payload.supported, true)
   assert.equal(typeof res.payload.enabled, 'boolean')
   assert.equal(typeof res.payload.matches, 'boolean')
-  assert.equal(typeof res.payload.silent, 'boolean')
 })
