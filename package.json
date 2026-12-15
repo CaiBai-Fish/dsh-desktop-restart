@@ -1,6 +1,6 @@
 {
   "name": "dsh-desktop-restart",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Restart, sign-in autostart and silent start controls for the official DSH desktop client: sidebar restart button, start-on-sign-in switch and silent tray launch, managed in Settings → General. | 为官方 DSH 桌面客户端提供重启、开机自启与静默启动：侧边栏重启按钮，设置 → 通用中的登录启动开关与静默托盘启动。",
   "type": "module",
   "main": "lib/index.js",

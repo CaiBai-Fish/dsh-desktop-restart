@@ -128,7 +128,8 @@ Silent start is performed by a PowerShell script: it launches the client through
 uses `IsWindowVisible` and `ShowWindow` from `user32.dll` to hide the client's
 main window after it appears, while the app keeps running in the system tray.
 The script is written under `%USERPROFILE%\.dsh\scripts\` when silent start is
-enabled.
+enabled; its startup and error lines are appended to
+`%USERPROFILE%\.dsh\logs\desktop-restart.log`.
 
 The launcher writes `%USERPROFILE%\.dsh\logs\desktop-restart.log`.
 

@@ -88,7 +88,7 @@
 
 重启不能由 Host 直接派生的子进程完成：桌面壳把后端放在 job object 中，Host 被终止时其子进程会一并终止。因此 Host 启动一个短命的 PowerShell，由它通过 WMI（`Win32_Process.Create`）创建批处理进程；该进程属于 `WmiPrvSE`，可以存活到 Host 退出之后，再结束客户端并重新启动。批处理以系统环境运行，不继承 `ELECTRON_RUN_AS_NODE`，并由 `explorer.exe` 启动客户端，与双击启动等价。
 
-静默启动由 PowerShell 脚本完成：脚本经 `explorer.exe` 启动客户端（与双击启动等价，不继承控制台），通过 `user32.dll` 的 `IsWindowVisible` 与 `ShowWindow` 在客户端主窗口出现后将其隐藏，应用继续在系统托盘运行。该脚本在启用静默启动时写入 `%USERPROFILE%\.dsh\scripts\`。
+静默启动由 PowerShell 脚本完成：脚本经 `explorer.exe` 启动客户端（与双击启动等价，不继承控制台），通过 `user32.dll` 的 `IsWindowVisible` 与 `ShowWindow` 在客户端主窗口出现后将其隐藏，应用继续在系统托盘运行。该脚本在启用静默启动时写入 `%USERPROFILE%\.dsh\scripts\`，启动与错误信息追加到 `%USERPROFILE%\.dsh\logs\desktop-restart.log`。
 
 重启过程写入 `%USERPROFILE%\.dsh\logs\desktop-restart.log`。
 

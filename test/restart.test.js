@@ -167,6 +167,9 @@ test('the silent start script launches through Explorer and hides only a new win
   assert.match(script, /Get-Process -Name 'DeepSeek Harness'/u)
   assert.match(script, /ShowWindow\(\$p\.MainWindowHandle, 0\)/u)
   assert.doesNotMatch(script, /Start-Process -FilePath 'D:/u)
+  const logged = buildSilentStartScript('D:\\DeepSeek Harness\\DeepSeek Harness.exe', { logPath: 'C:\\Users\\yuan2\\.dsh\\logs\\desktop-restart.log' })
+  assert.match(logged, /Write-Log/u)
+  assert.match(logged, /catch \{ Write-Log/u)
 })
 
 test('the silent preference is stored under the harness home', () => {
